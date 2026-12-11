@@ -823,31 +823,51 @@
     playFlash();
     btn.disabled = true;
     var node = $("scene-final");
-    var exportPromise = window.htmlToImage.toJpeg(node, {
-      quality: 0.92,
-      pixelRatio: 2,
-      embedFonts: true,
-      backgroundColor: "#FFF6EC",
-      filter: function (n) {
-        if (n.id === "musicToggle" || n.id === "confettiCanvas" || n.id === "toast") return false;
-        if (n.classList && n.classList.contains("skip-link")) return false;
-        return true;
-      }
+    var decorClone = null;
+    function cleanupExport() {
+      if (decorClone && decorClone.parentNode) decorClone.parentNode.removeChild(decorClone);
+      node.style.position = "";
+      node.style.zIndex = "";
+      btn.disabled = false;
+    }
+    var decor = document.querySelector(".bg-decor");
+    if (decor) {
+      decorClone = decor.cloneNode(true);
+      decorClone.className = "bg-decor export-decor-clone";
+      decorClone.style.cssText = "position:absolute;inset:0;height:100%;overflow:hidden;pointer-events:none;z-index:-1;";
+      node.style.position = "relative";
+      node.style.zIndex = "0";
+      node.insertBefore(decorClone, node.firstChild);
+    }
+    var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    var exportPromise = Promise.resolve(fontsReady).then(function () {
+      return window.htmlToImage.toJpeg(node, {
+        quality: 0.92,
+        pixelRatio: 2,
+        embedFonts: true,
+        backgroundColor: "#FFF6EC",
+        margin: 48,
+        filter: function (n) {
+          if (n.id === "musicToggle" || n.id === "confettiCanvas" || n.id === "toast" || n.id === "flashOverlay") return false;
+          if (n.classList && n.classList.contains("skip-link")) return false;
+          return true;
+        }
+      });
     });
     var timeoutPromise = new Promise(function (_, reject) {
       setTimeout(function () { reject(new Error("export-timeout")); }, 25000);
     });
     Promise.race([exportPromise, timeoutPromise]).then(function (dataUrl) {
+      cleanupExport();
       var a = document.createElement("a");
       a.href = dataUrl;
       a.download = "sinh-nhat-" + slugifyName(name) + ".jpg";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      btn.disabled = false;
       showToast("Đã tải ảnh sinh nhật xuống rồi nè!");
     }).catch(function () {
-      btn.disabled = false;
+      cleanupExport();
       showToast("Xuất ảnh chưa được — cậu thử lại sau nhé");
     });
   });
