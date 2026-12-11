@@ -848,7 +848,7 @@
         backgroundColor: "#FFF6EC",
         margin: 48,
         filter: function (n) {
-          if (n.id === "musicToggle" || n.id === "confettiCanvas" || n.id === "toast" || n.id === "flashOverlay") return false;
+          if (n.id === "musicToggle" || n.id === "confettiCanvas" || n.id === "toast" || n.id === "flashOverlay" || n.id === "exportBtn") return false;
           if (n.classList && n.classList.contains("skip-link")) return false;
           return true;
         }
