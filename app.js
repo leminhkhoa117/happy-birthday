@@ -814,6 +814,26 @@
     void flash.offsetWidth;
     flash.classList.add("flash-run");
   }
+  function buildDancingFontCSS() {
+    var cssUrl = "https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap";
+    return fetch(cssUrl).then(function (r) { return r.text(); }).then(function (css) {
+      var blocks = css.match(/\/\*[^*]+\*\/\s*@font-face\s*\{[^}]+\}/g) || [];
+      var kept = blocks.filter(function (b) { return /\/\*\s*(vietnamese|latin)\s*\*\//.test(b); });
+      var jobs = kept.map(function (block) {
+        var m = block.match(/url\((https:[^)]+)\)/);
+        if (!m) return Promise.resolve(block);
+        return fetch(m[1]).then(function (r) { return r.blob(); }).then(function (blob) {
+          return new Promise(function (resolve, reject) {
+            var fr = new FileReader();
+            fr.onload = function () { resolve(block.replace(m[1], fr.result)); };
+            fr.onerror = reject;
+            fr.readAsDataURL(blob);
+          });
+        });
+      });
+      return Promise.all(jobs).then(function (parts) { return parts.join("\n"); });
+    });
+  }
   $("exportBtn").addEventListener("click", function () {
     var btn = $("exportBtn");
     if (!window.htmlToImage) {
@@ -825,10 +845,21 @@
     var node = $("scene-final");
     var decorClone = null;
     function cleanupExport() {
+      if (cakeCard) {
+        cakeCard.style.marginLeft = "";
+        cakeCard.style.marginRight = "";
+        cakeCard.style.justifySelf = "";
+      }
       if (decorClone && decorClone.parentNode) decorClone.parentNode.removeChild(decorClone);
       node.style.position = "";
       node.style.zIndex = "";
       btn.disabled = false;
+    }
+    var cakeCard = document.querySelector(".final-cake-card");
+    if (cakeCard) {
+      cakeCard.style.marginLeft = "auto";
+      cakeCard.style.marginRight = "auto";
+      cakeCard.style.justifySelf = "center";
     }
     var decor = document.querySelector(".bg-decor");
     if (decor) {
@@ -840,11 +871,18 @@
       node.insertBefore(decorClone, node.firstChild);
     }
     var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    var dancingPromise = Promise.race([
+      buildDancingFontCSS().catch(function () { return ""; }),
+      new Promise(function (resolve) { setTimeout(function () { resolve(""); }, 8000); })
+    ]);
     var exportPromise = Promise.resolve(fontsReady).then(function () {
+      return dancingPromise;
+    }).then(function (dancingCss) {
       return window.htmlToImage.toJpeg(node, {
         quality: 0.92,
         pixelRatio: 2,
         embedFonts: true,
+        fontEmbedCSS: dancingCss || undefined,
         backgroundColor: "#FFF6EC",
         margin: 48,
         filter: function (n) {
