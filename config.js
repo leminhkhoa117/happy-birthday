@@ -16,15 +16,15 @@ window.BIRTHDAY_CONFIG = {
   introText: "Mừng Khánh Ly tròn 18 tuổi, có một món quà nhỏ dành cho Ly, hãy chọn món quà cho mình nha!",
 
   // Tiêu đề của thư chúc mừng ở màn cuối
-  letterTitle: "Gửi Khánh Ly thân thương,",
+  letterTitle: "Gửi Khánh Ly,",
 
   // Nội dung lời chúc — mỗi phần tử là một đoạn văn
   message: [
-    "Chúc mừng sinh nhật Khánh Ly! Cảm ơn cậu vì đã luôn là một người bạn thật dễ thương và ấm áp. Mong rằng tuổi mới của cậu sẽ tràn đầy những điều ngọt ngào như chiếc bánh cậu vừa tự tay trang trí vậy.",
-    "Chúc cậu luôn khỏe mạnh, luôn cười thật tươi, học hành và công việc đều thuận lợi, và đặc biệt là luôn có những người thương yêu ở bên cạnh. Mỗi ngày đều là một ngày vui nhé!",
-    "Hãy ước một điều thật đẹp khi thổi nến nha — tớ tin là điều ước của cậu sẽ thành hiện thực đó."
+    "Chúc mừng Khánh Ly tròn 18 tuổi! Chúc Ly tuổi mới ngày càng xinh đẹp, hạnh phúc, học hành và công việc đều thuận lợi.",
+    "Mong rằng qua tuổi mới Ly sẽ đạt được những điều mà bản thân mong muốn và sẽ có được nhiều trải nghiệm thú vị hơn trong cuộc sống, ",
+    "Một chiếc bánh nho nhỏ gửi tặng Khánh Ly ngày sinh nhật, nhắm mắt lại rồi ước đi nha."
   ],
 
   // Chữ ký cuối thư
-  signature: "Chúc mừng sinh nhật!"
+  signature: "Happy Birthday!"
 };
