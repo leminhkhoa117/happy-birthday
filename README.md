@@ -2,7 +2,7 @@
 
 Một trang web sinh nhật dễ thương, làm theo ý tưởng "tự tay làm bánh":
 người xem nhận lời chúc mở đầu, bấm **Mở tiệm bánh** rồi chọn lần lượt
-hình bánh → cốt bánh → nhân kem → topping. Mỗi lựa chọn đều thay đổi chiếc
+hình bánh → cốt bánh → nhân kem → topping → hình dạng nến. Mỗi lựa chọn đều thay đổi chiếc
 bánh vẽ trực tiếp trên trang (SVG thuần, không cần ảnh). Chọn xong, các lớp
 bánh xếp chồng lên nhau thành một chiếc bánh hoàn chỉnh kèm lời chúc,
 thêm hiệu ứng pháo giấy và thổi nến.
@@ -13,7 +13,7 @@ Chỉ cần sửa file \`config.js\`:
 
 | Thuộc tính | Ý nghĩa |
 |---|---|
-| \`celebrantName\` | Tên người được chúc (ví dụ: \`Khánh Ly\`) |
+| \`celebrantName\` | Tên người được chúc (ví dụ: \`Vỹ Hạ\`) |
 | \`senderName\` | Tên người gửi (để trống để ẩn chữ ký) |
 | \`age\` | Tuổi mới tròn (để \`null\` nếu không muốn nhắc tuổi) |
 | \`introText\` | Dòng giới thiệu ở màn hình đầu |
@@ -25,7 +25,7 @@ Hoặc không cần sửa file: thêm tham số lên URL, ví dụ
 \`index.html?name=Khanh+Ly&from=Nhom+Ban\` (cũng hỗ trợ \`ten\`, \`tu\`).
 
 Muốn thêm lựa chọn bánh mới? Thêm vào các bảng \`SHAPES\`, \`FLAVORS\`,
-\`FILLINGS\`, \`TOPPINGS\` trong \`app.js\` — giao diện và bánh tự cập nhật.
+\`FILLINGS\`, \`TOPPINGS\`, \`CANDLES\` trong \`app.js\` — giao diện và bánh tự cập nhật.
 
 ## Chạy thử
 

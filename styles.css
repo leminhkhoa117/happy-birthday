@@ -239,6 +239,7 @@ button.step-pill:disabled{cursor:default}
 .options-wrap{min-width:0}
 .options-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:16px}
 .options-grid--wide{grid-template-columns:repeat(2, 1fr)}
+.options-grid--candle .option-thumb{height:132px}
 .option-card{
   position:relative; text-align:left; width:100%;
   background:#fff; border:3px solid var(--border); border-radius:24px;
@@ -358,6 +359,7 @@ button.step-pill:disabled{cursor:default}
   .balloon--right{right:-6px; top:6%; width:48px}
   .fh1{left:6%; top:auto; bottom:12%}
   .options-grid,.options-grid--wide{grid-template-columns:repeat(2, 1fr); gap:12px}
+  .options-grid--candle .option-thumb{height:112px}
   .option-card{padding:12px 12px 14px; min-height:104px; border-radius:20px}
   .option-thumb{height:88px}
   .option-name{font-size:16px}

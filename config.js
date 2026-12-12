@@ -4,7 +4,7 @@
    ============================================================ */
 window.BIRTHDAY_CONFIG = {
   // Tên người được chúc (hiển thị khắp trang)
-  celebrantName: "Khánh Ly",
+  celebrantName: "Vỹ Hạ",
 
   // Người gửi (để trống nếu không muốn hiện chữ ký)
   senderName: "Khoa Lê",
@@ -13,16 +13,16 @@ window.BIRTHDAY_CONFIG = {
   age:null ,
 
   // Dòng giới thiệu ngắn ở màn hình đầu
-  introText: "Mừng Khánh Ly tròn 18 tuổi, có một món quà nhỏ dành cho Ly, hãy chọn món quà cho mình nha!",
+  introText: "Mừng Vỹ Hạ tròn 22 tuổi, có một món quà nhỏ dành cho Ly, hãy chọn món quà cho mình nha!",
 
   // Tiêu đề của thư chúc mừng ở màn cuối
-  letterTitle: "Gửi Khánh Ly,",
+  letterTitle: "Gửi Vỹ Hạ,",
 
   // Nội dung lời chúc — mỗi phần tử là một đoạn văn
   message: [
-    "Chúc mừng Khánh Ly tròn 18 tuổi! Chúc Ly tuổi mới ngày càng xinh đẹp, hạnh phúc, học hành và công việc đều thuận lợi.",
-    "Mong rằng qua tuổi mới Ly sẽ đạt được những điều mà bản thân mong muốn và sẽ có được nhiều trải nghiệm thú vị hơn trong cuộc sống, ",
-    "Một chiếc bánh nho nhỏ gửi tặng Khánh Ly ngày sinh nhật, nhắm mắt lại rồi ước đi nha."
+    "Chúc mừng Vỹ Hạ tròn 22 tuổi! Chúc Hạ tuổi mới ngày càng xinh đẹp, hạnh phúc, học hành và công việc đều thuận lợi.",
+    "Mong rằng qua tuổi mới Hạ sẽ đạt được những điều mà bản thân mong muốn và sẽ có được nhiều trải nghiệm thú vị hơn trong cuộc sống, ",
+    "Một chiếc bánh nho nhỏ gửi tặng Vỹ Hạ ngày sinh nhật, nhắm mắt lại rồi ước đi nha."
   ],
 
   // Chữ ký cuối thư
